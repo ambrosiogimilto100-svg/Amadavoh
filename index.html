@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex"> <!-- DEMO: apagar após aprovação -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Almadavoh Fast Food | O Melhor Sabor de Chimoio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter + Great Vibes (Script Oficial do Logo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#F5A623',
+              amber: '#FFB300',
+              red: '#E53935',
+              dark: '#111111',
+              surface: '#1A1A1A',
+              card: '#222222',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Utilitários visuais e animações */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.35s ease-out forwards; }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slide-right { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(245, 166, 35, 0); }
+    }
+    .glow-btn { animation: pulseGlow 2.4s infinite; }
+
+    .img-zoom { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .group:hover .img-zoom { transform: scale(1.07); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #141414; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F5A623; }
+
+    /* Estilos do Logo Oficial Vetorial (adaptável ao modo claro/escuro) */
+    .logo-script { font-family: 'Great Vibes', 'Alex Brush', cursive; }
+    .logo-dark-fill { fill: #4A4A4A; transition: fill 0.3s ease; }
+    .dark .logo-dark-fill { fill: #F3F4F6; }
+    .logo-dark-stroke { stroke: #4A4A4A; transition: stroke 0.3s ease; }
+    .dark .logo-dark-stroke { stroke: #F3F4F6; }
+    .logo-hero .logo-dark-fill { fill: #F3F4F6; }
+    .logo-hero .logo-dark-stroke { stroke: #F3F4F6; }
+    .logo-footer .logo-dark-fill { fill: #F3F4F6; }
+    .logo-footer .logo-dark-stroke { stroke: #F3F4F6; }
+  </style>
+  <style>div:has(> #open-admin-btn){display:none!important}</style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-[#111111] dark:text-gray-100 font-sans antialiased transition-colors duration-300 selection:bg-[#F5A623] selection:text-[#111111]">
+  <!-- DEMO: apagar esta linha após aprovação do dono -->
+  <div style="position:fixed;bottom:0;left:0;z-index:30;background:#111;color:#fff;font:12px sans-serif;padding:4px 8px">Demonstração, não oficial</div>
+
+  <!-- ================= 1. NAVBAR FIXA ================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/90 dark:bg-[#111111]/90 backdrop-blur-md border-b border-gray-200 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Logotipo Oficial (Navbar) -->
+        <a href="#inicio" class="flex items-center shrink-0 group py-1" aria-label="Almadavoh Fast Food">
+          <div class="brand-logo-slot h-14 flex items-center" data-logo-variant="nav"></div>
+        </a>
+
+        <!-- Links de Navegação (Desktop) -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-gray-600 dark:text-gray-300">
+          <a href="#inicio" class="hover:text-[#F5A623] transition">Início</a>
+          <a href="#cardapio" class="hover:text-[#F5A623] transition">Cardápio</a>
+          <a href="#combos" class="hover:text-[#F5A623] transition">Combos</a>
+          <a href="#promo-sexta" class="hover:text-[#F5A623] transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Promo Sexta
+          </a>
+          <a href="#entregas" class="hover:text-[#F5A623] transition">Entregas</a>
+          <a href="#sobre" class="hover:text-[#F5A623] transition">Sobre Nós</a>
+          <a href="#galeria" class="hover:text-[#F5A623] transition">Galeria</a>
+          <a href="#contactos" class="hover:text-[#F5A623] transition">Contactos</a>
+        </nav>
+
+        <!-- Barra de Pesquisa Rápida (Desktop) -->
+        <div class="hidden md:flex items-center relative w-56 lg:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-gray-400 text-xs"></i>
+          <input
+            id="nav-search-input"
+            type="text"
+            placeholder="Pesquisar prato ou combo..."
+            class="w-full pl-9 pr-4 py-2 text-xs font-medium rounded-full bg-gray-100 dark:bg-[#1E1E1E] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F5A623] transition"
+          />
+        </div>
+
+        <!-- Ações à Direita -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            title="Alternar tema Claro/Escuro"
+            class="w-10 h-10 rounded-full bg-gray-100 dark:bg-[#1E1E1E] hover:bg-gray-200 dark:hover:bg-[#2A2A2A] border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-700 dark:text-[#FFB300] transition"
+          >
+            <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+          </button>
+
+          <button
+            id="open-cart-btn"
+            type="button"
+            class="relative flex items-center gap-2.5 bg-[#F5A623] hover:bg-[#FFB300] text-[#111111] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg shadow-[#F5A623]/25 active:scale-95 transition"
+          >
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span class="hidden sm:inline">Carrinho</span>
+            <span id="nav-cart-badge" class="bg-[#111111] text-[#FFB300] text-[11px] font-black min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center">
+              0
+            </span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="xl:hidden w-10 h-10 rounded-full bg-gray-100 dark:bg-[#1E1E1E] border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-700 dark:text-white"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-[#161616] border-t border-gray-200 dark:border-white/10 px-4 py-4 space-y-3">
+      <div class="relative md:hidden mb-3">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-xs"></i>
+        <input
+          id="mobile-search-input"
+          type="text"
+          placeholder="Pesquisar prato ou combo..."
+          class="w-full pl-9 pr-4 py-2.5 text-xs rounded-full bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#F5A623]"
+        />
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+        <a href="#inicio" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5">Início</a>
+        <a href="#cardapio" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5">Cardápio</a>
+        <a href="#combos" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5">Combos</a>
+        <a href="#promo-sexta" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-red-500">Promo Sexta</a>
+        <a href="#entregas" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5">Entregas</a>
+        <a href="#sobre" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5">Sobre Nós</a>
+        <a href="#galeria" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5">Galeria</a>
+        <a href="#contactos" class="mobile-link px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5">Contactos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= 2. HERO SECTION CINEMATOGRÁFICA ================= -->
+    <section id="inicio" class="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden bg-[#111111]">
+      <img
+        id="hero-bg-image"
+        src="img/foto-1b0e5112.jpg"
+        onerror="this.src='https://placehold.co/1920x1080/111111/F5A623?text=Almadavoh+Fast+Food'"
+        alt="Hambúrguer artesanal suculento Almadavoh Fast Food"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-60"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/85 to-[#111111]/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-[#111111]/40"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center animate-fade-in">
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Selo Aberto • Chimoio -->
+            <div class="inline-flex items-center gap-2.5 bg-[#F5A623]/15 border border-[#F5A623]/40 text-[#FFB300] text-xs sm:text-sm font-bold px-4 py-2 rounded-full backdrop-blur-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Aberto • Chimoio — Entregas de 60 MT a 150 MT
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]">
+              O Sabor Que <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FFB300] to-[#F5A623]">Conquista Chimoio</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-xl">
+              No <strong class="text-white">Almadavoh Fast Food</strong> (Rua Pigivide, atrás da Casa do Governador), preparamos hambúrgueres suculentos, asinhas panadas crocantes, shawarmas, prego no prato e os milkshakes mais cremosos da cidade.
+            </p>
+
+            <!-- Botões CTA -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="#cardapio" class="glow-btn inline-flex items-center justify-center gap-2.5 bg-[#F5A623] hover:bg-[#FFB300] text-[#111111] font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl shadow-[#F5A623]/25 transition">
+                <i class="fa-solid fa-utensils"></i> Fazer Pedido Agora
+              </a>
+            </div>
+
+            <!-- Resumo Rápido de Entregas -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+              <div>
+                <p class="text-2xl sm:text-3xl font-black text-[#FFB300]">60 MT</p>
+                <p class="text-xs text-gray-400 font-medium mt-0.5">Centro da Cidade</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-black text-[#FFB300]">9</p>
+                <p class="text-xs text-gray-400 font-medium mt-0.5">Bairros Cobertos</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-black text-[#FFB300]">20–55m</p>
+                <p class="text-xs text-gray-400 font-medium mt-0.5">Tempo Estimado</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cartão / Emblema Oficial na Hero Section -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="bg-black/55 backdrop-blur-xl border border-[#F5A623]/35 rounded-[2rem] p-8 sm:p-10 shadow-2xl max-w-sm w-full text-center space-y-5">
+              <div class="flex justify-center">
+                <div class="brand-logo-slot logo-hero" data-logo-variant="hero"></div>
+              </div>
+              <div class="border-t border-white/10 pt-4 space-y-1.5">
+                <p class="text-xs uppercase tracking-widest text-[#FFB300] font-extrabold">Rua Pigivide • Chimoio</p>
+                <p class="text-xs text-gray-300">Atrás da Casa do Governador • Manica</p>
+                <p class="text-sm font-black text-white pt-1">(+258) 858 052 535</p>
+              </div>
+              <a href="#promo-sexta" class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-[#FFB300] text-xs font-extrabold py-3 rounded-xl transition">
+                <i class="fa-solid fa-fire text-red-400"></i> Ver Promoção de Sexta-Feira
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="sobre" class="py-16 sm:py-24 bg-gray-50 dark:bg-[#111111] border-t border-gray-200 dark:border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl group border border-gray-200 dark:border-white/10">
+            <img
+              src="img/foto-1b0e5112.jpg"
+              onerror="this.src='https://placehold.co/800x600/1A1A1A/F5A623?text=Espaco+Almadavoh+Chimoio'"
+              alt="Ambiente noturno iluminado Almadavoh Fast Food Chimoio"
+              class="w-full h-[380px] sm:h-[440px] object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="bg-[#F5A623] text-[#111111] text-[10px] font-black uppercase px-3 py-1 rounded-full">Ambiente Acolhedor</span>
+              <h3 class="text-2xl font-black mt-2">Chimoio à Noite</h3>
+              <p class="text-sm text-gray-300 mt-1">Luzes quentes, fachada moderna e o melhor fast food da província de Manica.</p>
+            </div>
+          </div>
+
+          <div id="contactos" class="space-y-6">
+            <div>
+              <span class="text-xs font-black uppercase tracking-widest text-[#F5A623]">Quem Somos</span>
+              <h2 class="text-3xl sm:text-4xl font-black mt-1 text-gray-900 dark:text-white">
+                Sobre o Almadavoh Fast Food
+              </h2>
+              <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-4 leading-relaxed">
+                Localizado estrategicamente na <strong class="text-gray-900 dark:text-white">Rua Pigivide, atrás da Casa do Governador</strong>, em Chimoio, o Almadavoh Fast Food nasceu com a missão de servir refeições rápidas com qualidade de restaurante, ingredientes frescos e um sabor inconfundível.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white dark:bg-[#1A1A1A] p-4 rounded-2xl border border-gray-200 dark:border-white/10">
+                <div class="flex items-center gap-3 text-[#F5A623] mb-2">
+                  <i class="fa-solid fa-location-dot text-lg"></i>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white">Endereço</h4>
+                </div>
+                <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Rua Pigivide, atrás da Casa do Governador<br />Chimoio, Manica — Moçambique
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-[#1A1A1A] p-4 rounded-2xl border border-gray-200 dark:border-white/10">
+                <div class="flex items-center gap-3 text-[#F5A623] mb-2">
+                  <i class="fa-solid fa-clock text-lg"></i>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white">Horário</h4>
+                </div>
+                <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Seg–Dom: 10:00 – 22:00<br />Sexta-feira: Promoção especial!
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-[#1A1A1A] p-4 rounded-2xl border border-gray-200 dark:border-white/10">
+                <div class="flex items-center gap-3 text-[#F5A623] mb-2">
+                  <i class="fa-solid fa-phone text-lg"></i>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white">Telefones</h4>
+                </div>
+                <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed font-semibold">
+                  (+258) 858 052 535<br />(+258) 869 891 449
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-[#1A1A1A] p-4 rounded-2xl border border-gray-200 dark:border-white/10">
+                <div class="flex items-center gap-3 text-[#F5A623] mb-2">
+                  <i class="fa-solid fa-wallet text-lg"></i>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white">Pagamentos</h4>
+                </div>
+                <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                  M-Pesa • e-Mola<br />Pagamento no acto do pedido
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-[#1A1A1A] p-5 relative">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-[#F5A623] text-[#111111] flex items-center justify-center animate-bounce">
+                    <i class="fa-solid fa-map-pin"></i>
+                  </div>
+                  <div>
+                    <p class="font-extrabold text-white text-sm">Almadavoh Fast Food — Chimoio</p>
+                    <p class="text-xs text-gray-400">Rua Pigivide (atrás da Casa do Governador)</p>
+                  </div>
+                </div>
+                <span class="hidden sm:inline-block text-[11px] font-bold bg-white/10 text-[#FFB300] px-3 py-1 rounded-full">
+                  Manica, MZ
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <section id="servicos" class="py-16 sm:py-24 bg-white dark:bg-[#141414]"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><h2 class="text-3xl font-black mb-8">O que fazemos</h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"><div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10"><img src="img/foto-ffbc6bdb.jpg" alt="Fast food" class="w-full h-52 object-cover"><div class="p-4"><h3 class="font-black text-lg">Fast food</h3><p class="text-sm text-gray-500 mt-1">Pizzas, hambúrgueres, frango, pregos e shawarma.</p></div></div><div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10"><img src="img/foto-baad3b70.jpg" alt="Almadavoh Ice Cream" class="w-full h-52 object-cover"><div class="p-4"><h3 class="font-black text-lg">Almadavoh Ice Cream</h3><p class="text-sm text-gray-500 mt-1">Gelados, milkshakes e waffles.</p></div></div><div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10"><img src="img/foto-dee79d5b.jpg" alt="Sumos naturais" class="w-full h-52 object-cover"><div class="p-4"><h3 class="font-black text-lg">Sumos naturais</h3><p class="text-sm text-gray-500 mt-1">Bebidas de fruta para acompanhar.</p></div></div><div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10"><img src="img/foto-b257c10c.jpg" alt="O nosso espaço" class="w-full h-52 object-cover"><div class="p-4"><h3 class="font-black text-lg">O nosso espaço</h3><p class="text-sm text-gray-500 mt-1">Coma na casa, levante ou receba em sua casa.</p></div></div></div></div></section>
+
+
+    <!-- ================= 3. DESTAQUES / MAIS PEDIDOS ================= -->
+    <section class="py-16 sm:py-20 bg-white dark:bg-[#141414] border-b border-gray-200 dark:border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-[#F5A623]">Favoritos da Casa</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1 text-gray-900 dark:text-white">Destaques & Mais Pedidos</h2>
+          </div>
+          <a href="#cardapio" class="text-sm font-bold text-[#F5A623] hover:text-[#FFB300] inline-flex items-center gap-1.5">
+            Ver cardápio completo <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="highlights-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= 4. CARDÁPIO INTERATIVO COMPLETO ================= -->
+    <section id="cardapio" class="py-16 sm:py-24 bg-gray-50 dark:bg-[#111111]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-black uppercase tracking-widest text-[#F5A623]">Feito na Hora</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-1 text-gray-900 dark:text-white">Nosso Cardápio Completo</h2>
+          <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+            Clique em qualquer prato para personalizar extras, molhos ou deixar observações antes de adicionar ao carrinho.
+          </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white dark:bg-[#1A1A1A] p-3 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
+          <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0"></div>
+          <div class="relative w-full md:w-72 shrink-0">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-xs"></i>
+            <input
+              id="menu-search-input"
+              type="text"
+              placeholder="Procurar no menu..."
+              class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl bg-gray-100 dark:bg-[#252525] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F5A623]"
+            />
+          </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="menu-empty" class="hidden text-center py-16">
+          <div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-[#222] mx-auto flex items-center justify-center text-2xl text-gray-400 mb-4">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <p class="font-bold text-lg text-gray-800 dark:text-white">Nenhum prato encontrado</p>
+          <p class="text-sm text-gray-500 mt-1">Tenta pesquisar por "Burger", "Combo", "Asinhas" ou "Milkshake".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECÇÃO COMBOS ================= -->
+    <section id="combos" class="py-16 bg-white dark:bg-[#141414] border-y border-gray-200 dark:border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-[#F5A623]">Mais Sabor, Melhor Preço</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1 text-gray-900 dark:text-white">Combos Para Partilhar</h2>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Ideais para família, amigos ou para matar aquela fome grande.</p>
+        </div>
+        <div id="combos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. BANNER ESPECIAL "TODAS AS SEXTAS-FEIRAS" ================= -->
+    <section id="promo-sexta" class="py-16 sm:py-24 relative overflow-hidden bg-gradient-to-br from-[#B71C1C] via-[#D32F2F] to-[#F57C00] text-white">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#FFB300]/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-black/25 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-10 mb-12">
+          <div class="text-center lg:text-left max-w-xl">
+            <span class="inline-flex items-center gap-2 bg-black/30 border border-white/20 text-[#FFB300] text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+              <i class="fa-solid fa-fire"></i> Especial Semanal
+            </span>
+            <h2 class="text-4xl sm:text-5xl font-black tracking-tight leading-none">
+              TODAS AS <span class="text-[#FFB300]">SEXTAS-FEIRAS</span>
+            </h2>
+            <p class="text-base sm:text-lg text-white/90 mt-4">
+              A promoção mais famosa de Chimoio! Asinhas suculentas, panadas ou grelhadas acompanhadas de batata frita crocante a preços imbatíveis (370 MT, 550 MT e 800 MT).
+            </p>
+          </div>
+
+          <!-- Contador Regressivo em Tempo Real -->
+          <div class="bg-black/35 backdrop-blur-md border border-white/20 rounded-3xl p-6 text-center shadow-2xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-[#FFB300] mb-3">
+              Próxima Promoção em:
+            </p>
+            <div class="grid grid-cols-4 gap-3 sm:gap-4">
+              <div class="bg-black/40 rounded-2xl px-3 py-3 min-w-[64px]">
+                <p id="cd-days" class="text-2xl sm:text-3xl font-black">00</p>
+                <p class="text-[10px] uppercase tracking-wider text-gray-300 mt-1">Dias</p>
+              </div>
+              <div class="bg-black/40 rounded-2xl px-3 py-3 min-w-[64px]">
+                <p id="cd-hours" class="text-2xl sm:text-3xl font-black">00</p>
+                <p class="text-[10px] uppercase tracking-wider text-gray-300 mt-1">Horas</p>
+              </div>
+              <div class="bg-black/40 rounded-2xl px-3 py-3 min-w-[64px]">
+                <p id="cd-mins" class="text-2xl sm:text-3xl font-black">00</p>
+                <p class="text-[10px] uppercase tracking-wider text-gray-300 mt-1">Min</p>
+              </div>
+              <div class="bg-black/40 rounded-2xl px-3 py-3 min-w-[64px]">
+                <p id="cd-secs" class="text-2xl sm:text-3xl font-black text-[#FFB300]">00</p>
+                <p class="text-[10px] uppercase tracking-wider text-gray-300 mt-1">Seg</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="promo-friday-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= 6. TABELA DE PREÇOS DELIVERY — CHIMOIO ================= -->
+    <section id="entregas" class="py-16 sm:py-24 bg-gray-50 dark:bg-[#111111]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Simulador de Entrega -->
+          <div class="lg:col-span-5 bg-white dark:bg-[#1A1A1A] rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-white/10 shadow-xl sticky top-28">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#F5A623]/15 text-[#F5A623] flex items-center justify-center text-xl">
+                <i class="fa-solid fa-motorcycle"></i>
+              </div>
+              <div>
+                <h2 class="text-xl font-black text-gray-900 dark:text-white">Simulador de Delivery</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Calcula a taxa e o tempo médio para o teu bairro</p>
+              </div>
+            </div>
+
+            <label for="delivery-sim-select" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+              Seleciona o teu Bairro em Chimoio
+            </label>
+            <select id="delivery-sim-select" class="w-full bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-white/10 rounded-2xl px-4 py-3.5 text-sm font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F5A623]"></select>
+
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div class="bg-gray-50 dark:bg-[#222222] rounded-2xl p-4 border border-gray-200 dark:border-white/5">
+                <p class="text-[11px] font-bold uppercase text-gray-500">Taxa de Entrega</p>
+                <p id="sim-fee" class="text-2xl font-black text-[#F5A623] mt-1">60 MT</p>
+              </div>
+              <div class="bg-gray-50 dark:bg-[#222222] rounded-2xl p-4 border border-gray-200 dark:border-white/5">
+                <p class="text-[11px] font-bold uppercase text-gray-500">Tempo Estimado</p>
+                <p id="sim-time" class="text-2xl font-black text-gray-900 dark:text-white mt-1">20–30 min</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-5 leading-relaxed">
+              <i class="fa-solid fa-circle-info text-[#F5A623] mr-1"></i>
+              Ao finalizar o pedido no carrinho, a taxa do bairro selecionado será somada automaticamente ao total.
+            </p>
+          </div>
+
+          <!-- Lista Visual dos 9 Bairros -->
+          <div class="lg:col-span-7">
+            <span class="text-xs font-black uppercase tracking-widest text-[#F5A623]">Cobertura Oficial</span>
+            <h3 class="text-2xl sm:text-3xl font-black mt-1 mb-6 text-gray-900 dark:text-white">
+              Tabela de Preços Delivery — Chimoio
+            </h3>
+            <div id="neighborhood-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. GALERIA VISUAL / ESPAÇO & PRATOS ================= -->
+    <section id="galeria" class="py-16 sm:py-24 bg-white dark:bg-[#141414] border-t border-gray-200 dark:border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-[#F5A623]">Nosso Ambiente & Pratos</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1 text-gray-900 dark:text-white">Galeria Almadavoh</h2>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Clique em qualquer fotografia para ampliar.</p>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= 8. SOBRE NÓS & CONTACTOS ================= -->
+    <section id="perguntas" class="py-16 sm:py-24 bg-white dark:bg-[#141414]"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><h2 class="text-3xl font-black mb-8">Perguntas frequentes</h2><details class="border-b border-gray-200 dark:border-white/10 py-4"><summary class="font-bold cursor-pointer">Fazem entregas?</summary><p class="text-sm text-gray-500 mt-2">Sim, em vários bairros de Chimoio. A taxa depende do bairro.</p></details><details class="border-b border-gray-200 dark:border-white/10 py-4"><summary class="font-bold cursor-pointer">Como pago?</summary><p class="text-sm text-gray-500 mt-2">Por M-Pesa ou e-Mola, no momento do pedido. O pedido é preparado depois de confirmado o pagamento.</p></details><details class="border-b border-gray-200 dark:border-white/10 py-4"><summary class="font-bold cursor-pointer">Posso levantar o pedido?</summary><p class="text-sm text-gray-500 mt-2">Sim, na Rua Pigivide, atrás da Casa do Governador.</p></details><details class="border-b border-gray-200 dark:border-white/10 py-4"><summary class="font-bold cursor-pointer">Onde acompanho as novidades?</summary><p class="text-sm text-gray-500 mt-2">Na <a class="underline" target="_blank" rel="noopener" href="https://web.facebook.com/profile.php?id=100076164155540">página de Facebook</a>.</p></details></div></section>
+</main>
+
+  <!-- ================= 9. RODAPÉ (FOOTER) ================= -->
+  <footer class="bg-[#0D0D0D] text-gray-400 border-t border-white/10 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div class="space-y-4">
+          <div class="brand-logo-slot logo-footer" data-logo-variant="footer"></div>
+          <p class="text-xs leading-relaxed">
+            O sabor preferido de Chimoio. Hambúrgueres, asinhas panadas, shawarma, prego no prato e milkshakes entregues quentinhos à sua porta.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#inicio" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F5A623] hover:text-[#111111] flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+            <a href="#inicio" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F5A623] hover:text-[#111111] flex items-center justify-center transition"><i class="fa-brands fa-instagram text-xs"></i></a>
+            <a href="https://wa.me/258858052535" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F5A623] hover:text-[#111111] flex items-center justify-center transition"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#inicio" class="hover:text-[#F5A623] transition">Início</a></li>
+            <li><a href="#cardapio" class="hover:text-[#F5A623] transition">Cardápio Completo</a></li>
+            <li><a href="#combos" class="hover:text-[#F5A623] transition">Combos Família</a></li>
+            <li><a href="#promo-sexta" class="hover:text-[#F5A623] transition">Promoção de Sexta</a></li>
+            <li><a href="#entregas" class="hover:text-[#F5A623] transition">Taxas de Entrega</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Contactos</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-[#F5A623] mt-0.5"></i> Rua Pigivide, atrás da Casa do Governador, Chimoio</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-[#F5A623]"></i> (+258) 858 052 535</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-[#F5A623]"></i> (+258) 869 891 449</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Área do Dono / Editar Fotos</h4>
+          <p class="text-xs leading-relaxed mb-4">
+            Substitui fotos dos pratos ou o logotipo oficial por ficheiro local ou URL na hora.
+          </p>
+          <button id="open-admin-btn" type="button" class="inline-flex items-center gap-2 bg-white/10 hover:bg-[#F5A623] hover:text-[#111111] text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-white/15 transition">
+            <i class="fa-solid fa-camera-rotate"></i> Área do Dono / Editar Fotos
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <p>© 2026 Almadavoh Fast Food — Chimoio, Moçambique. Todos os direitos reservados.</p>
+        <p class="text-gray-500">Feito com qualidade para encomendas rápidas.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DE DETALHES DO PRODUTO ================= -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="product-modal-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-white/10 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-fade-in">
+      <div class="relative h-56 sm:h-64 shrink-0 bg-[#111]">
+        <img id="pm-image" src="" alt="" class="w-full h-full object-cover" />
+        <button id="pm-close-btn" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="pm-category-badge" class="absolute bottom-4 left-4 bg-[#F5A623] text-[#111111] text-[11px] font-black uppercase px-3 py-1 rounded-full"></span>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <div>
+          <div class="flex items-start justify-between gap-3">
+            <h3 id="pm-name" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white"></h3>
+            <span id="pm-base-price" class="text-xl font-black text-[#F5A623] shrink-0"></span>
+          </div>
+          <p id="pm-description" class="text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <p class="text-xs font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">Acompanhamentos / Extras (Opcional)</p>
+          <div class="space-y-2">
+            <label class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-[#242424] border border-gray-200 dark:border-white/5 cursor-pointer hover:border-[#F5A623] transition">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="pm-extra-checkbox w-4 h-4 accent-[#F5A623]" data-name="Queijo extra" data-price="30" />
+                <span class="text-sm font-semibold text-gray-800 dark:text-gray-200">Queijo extra</span>
+              </div>
+              <span class="text-xs font-bold text-[#F5A623]">+30 MT</span>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-[#242424] border border-gray-200 dark:border-white/5 cursor-pointer hover:border-[#F5A623] transition">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="pm-extra-checkbox w-4 h-4 accent-[#F5A623]" data-name="Molho especial" data-price="15" />
+                <span class="text-sm font-semibold text-gray-800 dark:text-gray-200">Molho especial</span>
+              </div>
+              <span class="text-xs font-bold text-[#F5A623]">+15 MT</span>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-[#242424] border border-gray-200 dark:border-white/5 cursor-pointer hover:border-[#F5A623] transition">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" class="pm-extra-checkbox w-4 h-4 accent-[#F5A623]" data-name="Batata grande" data-price="50" />
+                <span class="text-sm font-semibold text-gray-800 dark:text-gray-200">Batata grande</span>
+              </div>
+              <span class="text-xs font-bold text-[#F5A623]">+50 MT</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="pm-notes" class="block text-xs font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+            Observações
+          </label>
+          <textarea id="pm-notes" rows="2" placeholder="Ex: sem picante, bem passado, sabor do milkshake..." class="w-full bg-gray-50 dark:bg-[#242424] border border-gray-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F5A623]"></textarea>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 border-t border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#161616] flex items-center gap-4 shrink-0">
+        <div class="flex items-center gap-3 bg-white dark:bg-[#242424] border border-gray-200 dark:border-white/10 rounded-xl px-2 py-1.5">
+          <button id="pm-dec-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 font-black text-lg flex items-center justify-center">−</button>
+          <span id="pm-qty" class="font-black text-sm min-w-[20px] text-center">1</span>
+          <button id="pm-inc-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 font-black text-lg flex items-center justify-center">+</button>
+        </div>
+
+        <button id="pm-add-btn" type="button" class="flex-1 bg-[#F5A623] hover:bg-[#FFB300] text-[#111111] font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-[#F5A623]/20 flex items-center justify-between transition">
+          <span>Adicionar</span>
+          <span id="pm-total-price">0 MT</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GAVETA LATERAL (DRAWER) DO CARRINHO ================= -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-[#161616] border-l border-gray-200 dark:border-white/10 flex flex-col shadow-2xl animate-slide-right">
+      <div class="px-5 py-4 border-b border-gray-200 dark:border-white/10 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-lg font-black text-gray-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-[#F5A623]"></i> Teu Pedido
+          </h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Almadavoh Fast Food • Chimoio</p>
+        </div>
+        <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <div id="cart-empty-state" class="hidden text-center py-12">
+          <div class="w-16 h-16 rounded-full bg-gray-100 dark:bg-white/5 mx-auto flex items-center justify-center text-2xl text-gray-400 mb-3">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <p class="font-bold text-gray-800 dark:text-white">O teu carrinho está vazio</p>
+          <p class="text-xs text-gray-500 mt-1">Explora o cardápio e adiciona os teus pratos favoritos.</p>
+        </div>
+
+        <div id="cart-checkout-section" class="space-y-4">
+          <div>
+            <p class="text-xs font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Recebimento</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-order-type="delivery" class="order-type-btn border-2 border-[#F5A623] bg-[#F5A623]/10 text-gray-900 dark:text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-motorcycle text-[#F5A623]"></i> Entrega
+              </button>
+              <button type="button" data-order-type="pickup" class="order-type-btn border-2 border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-store"></i> Levantar
+              </button>
+            </div>
+          </div>
+
+          <div id="cart-delivery-fields" class="space-y-3 bg-gray-50 dark:bg-[#202020] p-3.5 rounded-2xl border border-gray-200 dark:border-white/10">
+            <div>
+              <label for="cart-neighborhood" class="block text-xs font-bold mb-1.5">Bairro em Chimoio <span class="text-red-500">*</span></label>
+              <select id="cart-neighborhood" class="w-full bg-white dark:bg-[#2A2A2A] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#F5A623]">
+                <option value="">— Seleciona o bairro —</option>
+              </select>
+            </div>
+            <div>
+              <label for="cart-reference" class="block text-xs font-bold mb-1.5">Ponto de referência <span class="text-red-500">*</span></label>
+              <input id="cart-reference" type="text" placeholder="Ex: Perto da padaria, portão preto" class="w-full bg-white dark:bg-[#2A2A2A] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#F5A623]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="cart-name" class="block text-xs font-bold mb-1.5">Nome <span class="text-red-500">*</span></label>
+              <input id="cart-name" type="text" placeholder="Teu nome" class="w-full bg-gray-50 dark:bg-[#222] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#F5A623]" />
+            </div>
+            <div>
+              <label for="cart-phone" class="block text-xs font-bold mb-1.5">Telemóvel <span class="text-red-500">*</span></label>
+              <input id="cart-phone" type="tel" placeholder="84 / 85 / 86..." class="w-full bg-gray-50 dark:bg-[#222] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#F5A623]" />
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Método de Pagamento</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-pay="M-Pesa" class="pay-btn border-2 border-[#F5A623] bg-[#F5A623]/10 text-gray-900 dark:text-white font-bold text-xs py-2.5 rounded-xl transition">M-Pesa</button>
+              <button type="button" data-pay="e-Mola" class="pay-btn border-2 border-gray-200 dark:border-white/10 text-gray-500 font-bold text-xs py-2.5 rounded-xl transition">e-Mola</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[#F5A623] p-3 text-xs space-y-2">
+            <p>Pague o total por <b id="pay-method">M-Pesa</b> para o número <b id="pay-number"></b> e escreva abaixo o código da transacção.</p>
+            <input id="cart-txn" type="text" placeholder="Código da transacção (SMS)" aria-label="Código da transacção" class="w-full bg-gray-50 dark:bg-[#222] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2.5">
+          </div>
+          <div id="cart-error" class="hidden bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-bold px-3.5 py-2.5 rounded-xl"></div>
+
+          <div class="bg-gray-50 dark:bg-[#202020] rounded-2xl p-4 space-y-2 border border-gray-200 dark:border-white/10">
+            <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400">
+              <span>Subtotal</span>
+              <span id="cart-subtotal" class="font-bold text-gray-900 dark:text-white">0 MT</span>
+            </div>
+            <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400">
+              <span>Taxa de Entrega</span>
+              <span id="cart-fee" class="font-bold text-gray-900 dark:text-white">0 MT</span>
+            </div>
+            <div class="border-t border-gray-200 dark:border-white/10 pt-2 flex justify-between items-center">
+              <span class="text-sm font-black">Total Final</span>
+              <span id="cart-total" class="text-lg font-black text-[#F5A623]">0 MT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-footer" class="p-4 border-t border-gray-200 dark:border-white/10 shrink-0">
+        <button id="confirm-order-btn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Preparar & Enviar no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE CONFIRMAÇÃO DO PEDIDO ================= -->
+  <div id="order-confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div id="ocm-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-white/10 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <h4 class="font-black text-base text-gray-900 dark:text-white">Pedido Pronto para Envio!</h4>
+            <p class="text-xs text-gray-500">WhatsApp: <strong class="text-[#F5A623]">(+258) 858 052 535</strong></p>
+          </div>
+        </div>
+        <button id="ocm-close-btn" type="button" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 max-h-60 overflow-y-auto">
+        <pre id="ocm-message" class="text-xs font-sans whitespace-pre-wrap text-gray-800 dark:text-gray-200 leading-relaxed"></pre>
+      </div>
+
+      <p id="ocm-copy-feedback" class="hidden text-center text-xs font-bold text-emerald-500">
+        Texto copiado para a área de transferência!
+      </p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button id="ocm-copy-btn" type="button" class="bg-[#F5A623] hover:bg-[#FFB300] text-[#111111] font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+          <i class="fa-regular fa-copy"></i> Copiar Texto
+        </button>
+        <a id="ocm-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-sm"></i> Abrir WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX DA GALERIA ================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <button id="lightbox-close" type="button" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="text-white font-bold text-sm mt-4"></p>
+    </div>
+  </div>
+
+  <!-- ================= PAINEL ÁREA DO DONO / EDITAR FOTOS ================= -->
+  <div id="admin-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4">
+    <div id="admin-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-white/10 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
+      <div class="px-6 py-4 border-b border-gray-200 dark:border-white/10 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-lg font-black text-gray-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-camera-rotate text-[#F5A623]"></i> Área do Dono — Fotos & Logotipo
+          </h3>
+          <p class="text-xs text-gray-500">Carrega ficheiros locais ou cola uma URL para atualizar o logotipo e os pratos.</p>
+        </div>
+        <button id="admin-close-btn" type="button" class="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="admin-products-list" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const IMG = {'hero': 'img/foto-1b0e5112.jpg', 'pizza': 'img/foto-961e0fa1.jpg', 'burger': 'img/foto-ffbc6bdb.jpg', 'dog': 'img/foto-35f0b1f1.jpg', 'wings': 'img/foto-4786db88.jpg', 'prego': 'img/foto-b11bf256.jpg', 'shawa': 'img/foto-52bfa0db.jpg', 'shake': 'img/foto-22f3bed7.jpg', 'cone': 'img/foto-baad3b70.jpg', 'sumo': 'img/foto-dee79d5b.jpg', 'neon': 'img/foto-b257c10c.jpg', 'combo': 'img/foto-6c317e17.jpg'};
+    const PAY_NUMBERS = { 'M-Pesa': '', 'e-Mola': '' }; // PREENCHER com os números do restaurante
+    const WHATSAPP_NUMBER = '258858052535';
+
+    const NEIGHBORHOODS = [
+      { name: 'Centro da Cidade', fee: 60, time: '20–30 min' },
+      { name: 'Tambara 2', fee: 70, time: '25–35 min' },
+      { name: 'Bairro 4', fee: 70, time: '25–35 min' },
+      { name: '16 de Junho', fee: 70, time: '25–35 min' },
+      { name: 'Centro Hípico', fee: 70, time: '25–35 min' },
+      { name: 'Bairro 5', fee: 80, time: '30–40 min' },
+      { name: 'Soalpo', fee: 100, time: '35–45 min' },
+      { name: 'Trangapasso', fee: 100, time: '35–45 min' },
+      { name: 'Heróis Moç. / IAC', fee: 150, time: '40–55 min' },
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'mozzarella-burger',
+        name: 'Mozzarella Burger',
+        category: 'Individuais',
+        price: 220,
+        featured: true,
+        badge: 'Mais Pedido',
+        description: 'Hambúrguer suculento grelhado com queijo mozzarella derretido, alface fresca e molho da casa.',
+        image: IMG.burger
+      },
+      {
+        id: 'cachorro-classico',
+        name: 'Cachorro Clássico',
+        category: 'Individuais',
+        price: 270,
+        featured: false,
+        description: 'Pão macio tostado, salsicha especial, batata palha crocante, queijo e molhos selecionados.',
+        image: IMG.dog
+      },
+      {
+        id: 'asinhas-panadas',
+        name: 'Asinhas Panadas',
+        category: 'Individuais',
+        price: 180,
+        featured: true,
+        badge: 'Crocante',
+        description: 'Dose generosa de asinhas de frango panadas na hora, douradas e super crocantes.',
+        image: IMG.wings
+      },
+      {
+        id: 'prego-prato',
+        name: 'Prego no Prato',
+        category: 'Individuais',
+        price: 350,
+        featured: false,
+        description: 'Bife suculento com molho especial, ovo estrelado e batatas fritas crocantes servidas em cone.',
+        image: IMG.prego
+      },
+      {
+        id: 'shawarma-frango',
+        name: 'Shawarma de Frango',
+        category: 'Individuais',
+        price: 250,
+        featured: true,
+        badge: 'Especial',
+        description: 'Frango temperado, queijo, vinagrete e molhos variados (mostarda, ketchup, maionese e picante).',
+        image: IMG.shawa
+      },
+      {
+        id: 'milkshake-morango',
+        name: 'Milkshake Morango',
+        category: 'Sobremesas',
+        price: 180,
+        featured: true,
+        badge: 'Cremoso',
+        description: 'Milkshake artesanal de morango fresco, bem gelado e cremoso com cobertura.',
+        image: IMG.shake
+      },
+      {
+        id: 'milkshake-baunilha',
+        name: 'Milkshake Baunilha',
+        category: 'Sobremesas',
+        price: 180,
+        featured: false,
+        badge: 'Clássico',
+        description: 'Milkshake clássico de baunilha com textura aveludada e toque de chantilly.',
+        image: IMG.shake
+      },
+      {
+        id: 'milkshake-bar-one',
+        name: 'Milkshake Bar One',
+        category: 'Sobremesas',
+        price: 180,
+        featured: false,
+        badge: 'Chocolate',
+        description: 'Explosão de chocolate e caramelo ao estilo Bar One com raspas crocantes.',
+        image: IMG.shake
+      },
+      {
+        id: 'combo-1',
+        name: 'Combo 1',
+        category: 'Combos',
+        price: 420,
+        badge: 'Individual',
+        description: 'Hambúrguer clássico + 4 asinhas + 1 dose de batata frita + refresco em lata.',
+        image: IMG.combo
+      },
+      {
+        id: 'combo-2',
+        name: 'Combo 2',
+        category: 'Combos',
+        price: 730,
+        badge: 'Para 2 Pessoas',
+        description: '1/4 Frango + 1 batata extra + 6 asinhas + hambúrguer + cachorro simples.',
+        image: IMG.combo
+      },
+      {
+        id: 'combo-3',
+        name: 'Combo 3',
+        category: 'Combos',
+        price: 1200,
+        badge: 'Família',
+        description: '1/4 Frango + 6 asinhas panadas + 6 grelhadas + 6 pedaços de frango panado + 2 batatas extra.',
+        image: IMG.combo
+      },
+      {
+        id: 'promo-sexta-1',
+        name: 'Promo Sexta 1',
+        category: 'Promo Sexta',
+        price: 370,
+        badge: 'Sexta-Feira',
+        description: '10 Asinhas crocantes + 1 dose de batata frita.',
+        image: IMG.wings
+      },
+      {
+        id: 'promo-sexta-2',
+        name: 'Promo Sexta 2',
+        category: 'Promo Sexta',
+        price: 550,
+        badge: 'Sexta-Feira',
+        description: '16 Asinhas suculentas + 1 dose de batata frita.',
+        image: IMG.wings
+      },
+      {
+        id: 'promo-sexta-3',
+        name: 'Promo Sexta 3',
+        category: 'Promo Sexta',
+        price: 800,
+        badge: 'Super Promo',
+        description: '12 Asinhas grelhadas + 12 panadas + 2 doses de batata frita.',
+        image: IMG.wings
+      },
+    ];
+
+    const GALLERY_ITEMS = [
+      { title: 'Espaço Noturno — Chimoio', img: IMG.neon },
+      { title: 'Milkshakes Almadavoh', img: IMG.shake },
+      { title: 'Prego no Prato com Batata', img: IMG.prego },
+      { title: 'Shawarma de Frango', img: IMG.shawa },
+      { title: 'Mozzarella Burger', img: IMG.burger },
+      { title: 'Asinhas Panadas', img: IMG.wings },
+    ];
+
+    const CATEGORIES = ['Todos', 'Individuais', 'Combos', 'Promo Sexta', 'Sobremesas'];
+
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let cart = [];
+    let orderType = 'delivery';
+    let paymentMethod = 'M-Pesa';
+    let modalProduct = null;
+    let modalQty = 1;
+    let customLogoSrc = null;
+
+    const fmt = (val) => `${Number(val).toLocaleString('pt-PT')} MT`;
+
+    // ================= LOGOTIPO OFICIAL SVG =================
+    function getOfficialLogoSVG(heightClass) {
+      return `
+        <svg viewBox="0 0 280 140" class="${heightClass} w-auto overflow-visible" role="img" aria-label="Logo Oficial Almadavoh Fast Food">
+          <path d="M98 18 L106 8 L114 8" fill="none" stroke="#F5A623" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M84 22 H112 L114 28 H82 Z" fill="#F5A623"/>
+          <path d="M85 30 H111 L107 66 H89 Z" class="logo-dark-fill"/>
+          <path d="M120 48 C120 34, 160 34, 160 48 Z" class="logo-dark-fill"/>
+          <circle cx="131" cy="41" r="1.4" fill="#F5A623"/>
+          <circle cx="140" cy="39" r="1.4" fill="#F5A623"/>
+          <circle cx="149" cy="41" r="1.4" fill="#F5A623"/>
+          <rect x="117" y="50" width="46" height="6.5" rx="3.2" fill="#F5A623"/>
+          <path d="M120 58.5 H160 V62.5 C160 65, 157 66, 154 66 H126 C123 66, 120 65, 120 62.5 Z" class="logo-dark-fill"/>
+          <rect x="169" y="18" width="4.2" height="24" rx="2" fill="#F5A623" transform="rotate(-10 171 30)"/>
+          <rect x="176" y="13" width="4.2" height="28" rx="2" fill="#F5A623" transform="rotate(-3 178 27)"/>
+          <rect x="183" y="15" width="4.2" height="26" rx="2" fill="#F5A623" transform="rotate(4 185 28)"/>
+          <rect x="190" y="19" width="4.2" height="22" rx="2" fill="#F5A623" transform="rotate(11 192 30)"/>
+          <path d="M167 36 Q182 41 197 36 L193 66 H171 Z" class="logo-dark-fill"/>
+          <rect x="74" y="68" width="132" height="5.5" rx="2.75" class="logo-dark-fill"/>
+          <text x="140" y="99" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="#F5A623">Almadavoh</text>
+          <path d="M36 104 Q140 91 244 104" fill="none" stroke-width="2.5" stroke-linecap="round" class="logo-dark-stroke"/>
+          <text x="140" y="130" text-anchor="middle" font-size="36" class="logo-script logo-dark-fill">Fast Food</text>
+        </svg>`;
+    }
+
+    function applyLogoToSlots() {
+      document.querySelectorAll('.brand-logo-slot').forEach(slot => {
+        const variant = slot.dataset.logoVariant;
+        const hClass = variant === 'hero' ? 'h-28 sm:h-32' : variant === 'footer' ? 'h-20' : 'h-14';
+        if (customLogoSrc) {
+          slot.innerHTML = `<img src="${customLogoSrc}" onerror="this.src='https://placehold.co/280x140/111111/F5A623?text=Almadavoh'" alt="Logo Oficial Almadavoh Fast Food" class="${hClass} w-auto object-contain rounded-xl" />`;
+        } else {
+          slot.innerHTML = getOfficialLogoSVG(hClass);
+        }
+      });
+    }
+
+    // ================= TEMA CLARO / ESCURO =================
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ================= CONTADOR REGRESSIVO PRÓXIMA SEXTA-FEIRA =================
+    function updateFridayCountdown() {
+      const now = new Date();
+      const target = new Date(now);
+      const day = now.getDay(); // 5 = Sexta
+      let daysUntilFriday = (5 - day + 7) % 7;
+      target.setHours(12, 0, 0, 0);
+      if (daysUntilFriday === 0 && now >= target) {
+        daysUntilFriday = 7;
+      }
+      target.setDate(now.getDate() + daysUntilFriday);
+
+      const diff = Math.max(0, target - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+
+    // ================= RENDERIZAÇÃO DE PRODUTOS =================
+    function createProductCard(p, darkOverride = false) {
+      const cardBg = darkOverride
+        ? 'bg-black/35 border-white/20 text-white'
+        : 'bg-white dark:bg-[#1A1A1A] border-gray-200 dark:border-white/10 text-gray-900 dark:text-white';
+      const descColor = darkOverride ? 'text-white/80' : 'text-gray-500 dark:text-gray-400';
+
+      return `
+        <article class="group rounded-3xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col ${cardBg}">
+          <div class="relative h-48 overflow-hidden bg-[#111]">
+            <img
+              src="${p.image}"
+              onerror="this.src='https://placehold.co/600x400/1A1A1A/F5A623?text=${encodeURIComponent(p.name)}'"
+              alt="${p.name}"
+              class="w-full h-full object-cover img-zoom cursor-pointer"
+              onclick="openProductModal('${p.id}')"
+            />
+            ${p.badge ? `<span class="absolute top-3 left-3 bg-[#F5A623] text-[#111111] text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow">${p.badge}</span>` : ''}
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-extrabold text-base leading-snug cursor-pointer hover:text-[#F5A623] transition" onclick="openProductModal('${p.id}')">${p.name}</h3>
+            <p class="text-xs mt-1.5 line-clamp-2 leading-relaxed flex-1 ${descColor}">${p.description}</p>
+            <div class="mt-4 pt-3 border-t ${darkOverride ? 'border-white/15' : 'border-gray-100 dark:border-white/5'} flex items-center justify-between gap-2">
+              <span class="text-lg font-black ${darkOverride ? 'text-[#FFB300]' : 'text-[#F5A623]'}">${fmt(p.price)}</span>
+              <button
+                type="button"
+                onclick="openProductModal('${p.id}')"
+                class="bg-[#F5A623] hover:bg-[#FFB300] text-[#111111] font-extrabold text-xs px-4 py-2.5 rounded-xl transition active:scale-95 flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-plus"></i> Pedir
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHighlights() {
+      const highlights = PRODUCTS.filter(p => p.featured).slice(0, 4);
+      document.getElementById('highlights-grid').innerHTML = highlights.map(p => createProductCard(p)).join('');
+    }
+
+    function renderCombosAndFriday() {
+      const combos = PRODUCTS.filter(p => p.category === 'Combos');
+      document.getElementById('combos-grid').innerHTML = combos.map(p => createProductCard(p)).join('');
+
+      const fridays = PRODUCTS.filter(p => p.category === 'Promo Sexta');
+      document.getElementById('promo-friday-grid').innerHTML = fridays.map(p => createProductCard(p, true)).join('');
+    }
+
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById('category-tabs');
+      tabsEl.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold transition ${
+              active
+                ? 'bg-[#F5A623] text-[#111111] shadow'
+                : 'bg-transparent text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10'
+            }"
+          >${cat}</button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'Todos' || p.category === activeCategory;
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('menu-grid');
+      const empty = document.getElementById('menu-empty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(p => createProductCard(p)).join('');
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      document.getElementById('nav-search-input').value = val;
+      document.getElementById('mobile-search-input').value = val;
+      document.getElementById('menu-search-input').value = val;
+      renderMenu();
+    }
+    ['nav-search-input', 'mobile-search-input', 'menu-search-input'].forEach(id => {
+      document.getElementById(id).addEventListener('input', (e) => handleSearch(e.target.value));
+    });
+
+    // ================= MODAL DE PRODUTO =================
+    const productModal = document.getElementById('product-modal');
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      modalProduct = p;
+      modalQty = 1;
+
+      document.getElementById('pm-image').src = p.image;
+      document.getElementById('pm-name').textContent = p.name;
+      document.getElementById('pm-category-badge').textContent = p.category;
+      document.getElementById('pm-base-price').textContent = fmt(p.price);
+      document.getElementById('pm-description').textContent = p.description;
+      document.getElementById('pm-notes').value = '';
+      document.getElementById('pm-qty').textContent = '1';
+      document.querySelectorAll('.pm-extra-checkbox').forEach(cb => cb.checked = false);
+
+      updateModalTotal();
+      productModal.classList.remove('hidden');
+      productModal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      productModal.classList.remove('flex');
+    }
+
+    function updateModalTotal() {
+      if (!modalProduct) return;
+      let extrasSum = 0;
+      document.querySelectorAll('.pm-extra-checkbox:checked').forEach(cb => {
+        extrasSum += Number(cb.dataset.price);
+      });
+      document.getElementById('pm-total-price').textContent = fmt((modalProduct.price + extrasSum) * modalQty);
+    }
+
+    document.getElementById('pm-close-btn').addEventListener('click', closeProductModal);
+    document.getElementById('product-modal-backdrop').addEventListener('click', closeProductModal);
+    document.querySelectorAll('.pm-extra-checkbox').forEach(cb => cb.addEventListener('change', updateModalTotal));
+
+    document.getElementById('pm-inc-btn').addEventListener('click', () => {
+      modalQty++;
+      document.getElementById('pm-qty').textContent = modalQty;
+      updateModalTotal();
+    });
+    document.getElementById('pm-dec-btn').addEventListener('click', () => {
+      if (modalQty > 1) {
+        modalQty--;
+        document.getElementById('pm-qty').textContent = modalQty;
+        updateModalTotal();
+      }
+    });
+
+    document.getElementById('pm-add-btn').addEventListener('click', () => {
+      if (!modalProduct) return;
+      const extras = [];
+      document.querySelectorAll('.pm-extra-checkbox:checked').forEach(cb => {
+        extras.push({ name: cb.dataset.name, price: Number(cb.dataset.price) });
+      });
+      const notes = document.getElementById('pm-notes').value.trim();
+
+      cart.push({
+        uid: `${Date.now()}-${Math.random()}`,
+        productId: modalProduct.id,
+        name: modalProduct.name,
+        basePrice: modalProduct.price,
+        extras,
+        notes,
+        qty: modalQty,
+        image: modalProduct.image
+      });
+
+      updateCartUI();
+      closeProductModal();
+      openCartDrawer();
+    });
+
+    // ================= CARRINHO E CHECKOUT =================
+    const cartDrawer = document.getElementById('cart-drawer');
+    function openCartDrawer() {
+      renderCartItems();
+      cartDrawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCartDrawer() {
+      cartDrawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+    document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => {
+        const extrasTotal = item.extras.reduce((eSum, e) => eSum + e.price, 0);
+        return sum + (item.basePrice + extrasTotal) * item.qty;
+      }, 0);
+    }
+
+    function getCartDeliveryFee() {
+      if (orderType !== 'delivery') return 0;
+      const sel = document.getElementById('cart-neighborhood');
+      const opt = sel.options[sel.selectedIndex];
+      return opt && opt.dataset.fee ? Number(opt.dataset.fee) : 0;
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('nav-cart-badge').textContent = totalItems;
+      renderCartItems();
+    }
+
+    function renderCartItems() {
+      const list = document.getElementById('cart-items-list');
+      const empty = document.getElementById('cart-empty-state');
+      const checkoutSec = document.getElementById('cart-checkout-section');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        checkoutSec.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      checkoutSec.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      list.innerHTML = cart.map((item, idx) => {
+        const extrasSum = item.extras.reduce((s, e) => s + e.price, 0);
+        const unitPrice = item.basePrice + extrasSum;
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl bg-gray-50 dark:bg-[#222] border border-gray-200 dark:border-white/5">
+            <img src="${item.image}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <p class="font-bold text-xs text-gray-900 dark:text-white truncate">${item.name}</p>
+                <button type="button" onclick="removeCartItem(${idx})" class="text-gray-400 hover:text-red-500 text-xs">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              ${item.extras.length ? `<p class="text-[11px] text-[#F5A623] mt-0.5">+ ${item.extras.map(e => e.name).join(', ')}</p>` : ''}
+              ${item.notes ? `<p class="text-[11px] text-gray-400 italic mt-0.5">"${item.notes}"</p>` : ''}
+              <div class="mt-2 flex items-center justify-between">
+                <span class="text-xs font-black text-gray-900 dark:text-white">${fmt(unitPrice * item.qty)}</span>
+                <div class="flex items-center gap-2 bg-white dark:bg-[#161616] rounded-lg border border-gray-200 dark:border-white/10 px-1 py-0.5">
+                  <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold">−</button>
+                  <span class="text-xs font-bold">${item.qty}</span>
+                  <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateCartTotals();
+    }
+
+    function changeCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartTotals() {
+      const sub = getCartSubtotal();
+      const fee = getCartDeliveryFee();
+      document.getElementById('cart-subtotal').textContent = fmt(sub);
+      document.getElementById('cart-fee').textContent = orderType === 'pickup' ? 'Grátis' : fmt(fee);
+      document.getElementById('cart-total').textContent = fmt(sub + fee);
+    }
+
+    document.querySelectorAll('.order-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        orderType = btn.dataset.orderType;
+        document.querySelectorAll('.order-type-btn').forEach(b => {
+          const active = b.dataset.orderType === orderType;
+          b.className = `order-type-btn border-2 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition ${
+            active
+              ? 'border-[#F5A623] bg-[#F5A623]/10 text-gray-900 dark:text-white'
+              : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400'
+          }`;
+        });
+        document.getElementById('cart-delivery-fields').classList.toggle('hidden', orderType !== 'delivery');
+        updateCartTotals();
+      });
+    });
+
+    const showPay = () => {
+      document.getElementById('pay-method').textContent = paymentMethod;
+      document.getElementById('pay-number').textContent = PAY_NUMBERS[paymentMethod] || '(por confirmar)';
+    };
+    showPay();
+    document.querySelectorAll('.pay-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        paymentMethod = btn.dataset.pay;
+        showPay();
+        document.querySelectorAll('.pay-btn').forEach(b => {
+          const active = b.dataset.pay === paymentMethod;
+          b.className = `pay-btn border-2 font-bold text-xs py-2.5 rounded-xl transition ${
+            active
+              ? 'border-[#F5A623] bg-[#F5A623]/10 text-gray-900 dark:text-white'
+              : 'border-gray-200 dark:border-white/10 text-gray-500'
+          }`;
+        });
+      });
+    });
+
+    document.getElementById('cart-neighborhood').addEventListener('change', updateCartTotals);
+
+    const ocm = document.getElementById('order-confirm-modal');
+    document.getElementById('confirm-order-btn').addEventListener('click', () => {
+      const err = document.getElementById('cart-error');
+      err.classList.add('hidden');
+
+      const name = document.getElementById('cart-name').value.trim();
+      const phone = document.getElementById('cart-phone').value.trim();
+      const neighborhood = document.getElementById('cart-neighborhood').value;
+      const ref = document.getElementById('cart-reference').value.trim();
+
+      if (orderType === 'delivery' && !neighborhood) {
+        err.textContent = 'Seleciona o teu bairro em Chimoio para calcular a taxa de entrega.';
+        return err.classList.remove('hidden');
+      }
+      if (orderType === 'delivery' && !ref) {
+        err.textContent = 'Indica um ponto de referência para a entrega.';
+        return err.classList.remove('hidden');
+      }
+      if (!name || !phone) {
+        err.textContent = 'Preenche o teu nome e número de telemóvel.';
+        return err.classList.remove('hidden');
+      }
+
+      const txn = document.getElementById('cart-txn').value.trim();
+      if (txn.length < 6) {
+        err.textContent = 'Faz o pagamento e escreve o código da transacção para enviar o pedido.';
+        return err.classList.remove('hidden');
+      }
+
+      const sub = getCartSubtotal();
+      const fee = getCartDeliveryFee();
+      const lines = cart.map(i => {
+        const extrasStr = i.extras.length ? ` (+ ${i.extras.map(e => e.name).join(', ')})` : '';
+        const notesStr = i.notes ? ` | Obs: ${i.notes}` : '';
+        const extrasSum = i.extras.reduce((s, e) => s + e.price, 0);
+        return `• ${i.qty}x ${i.name}${extrasStr}${notesStr} — ${fmt((i.basePrice + extrasSum) * i.qty)}`;
+      }).join('\n');
+
+      const msg = [
+        `*NOVO PEDIDO — ALMADAVOH FAST FOOD*`,
+        `--------------------------------`,
+        lines,
+        `--------------------------------`,
+        `Subtotal: ${fmt(sub)}`,
+        orderType === 'delivery' ? `Entrega (${neighborhood}): ${fmt(fee)}` : `Levantar no Restaurante (Rua Pigivide)`,
+        `*TOTAL: ${fmt(sub + fee)}*`,
+        ``,
+        orderType === 'delivery' ? `Referência: ${ref}` : null,
+        `Cliente: ${name}`,
+        `Telemóvel: ${phone}`,
+        `Pagamento: ${paymentMethod}`,
+        `Código da transacção: ${txn} (confirmar antes de preparar)`,
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('ocm-message').textContent = msg;
+      document.getElementById('ocm-whatsapp-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('ocm-copy-feedback').classList.add('hidden');
+      ocm.classList.remove('hidden');
+      ocm.classList.add('flex');
+    });
+
+    function copyText(text, feedbackEl) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        feedbackEl.classList.remove('hidden');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('ocm-copy-btn').addEventListener('click', () => {
+      const fb = document.getElementById('ocm-copy-feedback');
+      fb.textContent = 'Texto copiado para a área de transferência!';
+      copyText(document.getElementById('ocm-message').textContent, fb);
+    });
+    document.getElementById('ocm-close-btn').addEventListener('click', () => {
+      ocm.classList.add('hidden');
+      ocm.classList.remove('flex');
+    });
+    document.getElementById('ocm-backdrop').addEventListener('click', () => {
+      ocm.classList.add('hidden');
+      ocm.classList.remove('flex');
+    });
+
+    // ================= SIMULADOR DE ENTREGAS =================
+    function initDeliveries() {
+      const simSelect = document.getElementById('delivery-sim-select');
+      const cartSelect = document.getElementById('cart-neighborhood');
+      const grid = document.getElementById('neighborhood-cards-grid');
+
+      NEIGHBORHOODS.forEach(n => {
+        simSelect.innerHTML += `<option value="${n.name}" data-fee="${n.fee}" data-time="${n.time}">${n.name} — ${fmt(n.fee)}</option>`;
+        cartSelect.innerHTML += `<option value="${n.name}" data-fee="${n.fee}">${n.name} — ${fmt(n.fee)}</option>`;
+      });
+
+      grid.innerHTML = NEIGHBORHOODS.map(n => `
+        <button type="button" onclick="selectSimNeighborhood('${n.name}')" class="text-left bg-white dark:bg-[#1A1A1A] hover:border-[#F5A623] border border-gray-200 dark:border-white/10 rounded-2xl p-4 transition group">
+          <p class="font-extrabold text-sm text-gray-900 dark:text-white group-hover:text-[#F5A623] transition">${n.name}</p>
+          <div class="mt-2 flex items-center justify-between">
+            <span class="text-base font-black text-[#F5A623]">${fmt(n.fee)}</span>
+            <span class="text-[11px] text-gray-400">${n.time}</span>
+          </div>
+        </button>
+      `).join('');
+
+      const syncSim = () => {
+        const opt = simSelect.options[simSelect.selectedIndex];
+        document.getElementById('sim-fee').textContent = fmt(opt.dataset.fee);
+        document.getElementById('sim-time').textContent = opt.dataset.time;
+        cartSelect.value = simSelect.value;
+        updateCartTotals();
+      };
+      simSelect.addEventListener('change', syncSim);
+      syncSim();
+    }
+
+    function selectSimNeighborhood(name) {
+      const simSelect = document.getElementById('delivery-sim-select');
+      simSelect.value = name;
+      simSelect.dispatchEvent(new Event('change'));
+    }
+
+    // ================= GALERIA & LIGHTBOX =================
+    const lightbox = document.getElementById('lightbox-modal');
+    function renderGallery() {
+      document.getElementById('gallery-grid').innerHTML = GALLERY_ITEMS.map((g, i) => `
+        <div onclick="openLightbox(${i})" class="relative h-48 sm:h-60 rounded-2xl overflow-hidden cursor-pointer group border border-gray-200 dark:border-white/10">
+          <img src="${g.img}" onerror="this.src='https://placehold.co/600x400/1A1A1A/F5A623?text=${encodeURIComponent(g.title)}'" alt="${g.title}" class="w-full h-full object-cover img-zoom" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition flex items-end p-4">
+            <p class="text-white text-xs sm:text-sm font-bold">${g.title}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+    function openLightbox(idx) {
+      const item = GALLERY_ITEMS[idx];
+      document.getElementById('lightbox-img').src = item.img;
+      document.getElementById('lightbox-caption').textContent = item.title;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+    });
+
+    // ================= ÁREA DO DONO / EDITAR FOTOS & LOGO =================
+    const adminModal = document.getElementById('admin-modal');
+
+    function setCustomLogoFromUrl(url) {
+      const trimmed = url.trim();
+      customLogoSrc = trimmed ? trimmed : null;
+      applyLogoToSlots();
+      renderAdminList();
+    }
+
+    function replaceOfficialLogoFile(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        customLogoSrc = e.target.result;
+        applyLogoToSlots();
+        renderAdminList();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAdminList() {
+      const container = document.getElementById('admin-products-list');
+      const logoBlock = `
+        <div class="sm:col-span-2 p-4 rounded-2xl bg-[#F5A623]/10 border border-[#F5A623]/40 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-28 h-20 rounded-xl bg-white dark:bg-[#111] flex items-center justify-center p-2 shrink-0 border border-gray-200 dark:border-white/10">
+              ${customLogoSrc ? `<img src="${customLogoSrc}" class="max-h-full max-w-full object-contain" />` : getOfficialLogoSVG('h-14')}
+            </div>
+            <div class="flex-1 w-full space-y-2">
+              <p class="font-black text-sm text-gray-900 dark:text-white">Logotipo Oficial (Navbar, Hero e Rodapé)</p>
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-1.5 bg-[#F5A623] hover:bg-[#FFB300] text-[#111111] text-[10px] font-extrabold px-3 py-1.5 rounded-lg cursor-pointer transition">
+                  <i class="fa-solid fa-upload"></i> Ficheiro Local
+                  <input type="file" accept="image/*" class="hidden" onchange="replaceOfficialLogoFile(this)" />
+                </label>
+                ${customLogoSrc ? `<button type="button" onclick="setCustomLogoFromUrl('')" class="text-[10px] font-bold text-red-500 hover:underline px-2">Repor SVG Oficial</button>` : ''}
+              </div>
+              <input type="url" value="${customLogoSrc && !customLogoSrc.startsWith('data:') ? customLogoSrc : ''}" placeholder="Ou cola aqui o URL da imagem do logo..." onchange="setCustomLogoFromUrl(this.value)" class="w-full bg-white dark:bg-[#161616] border border-gray-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#F5A623]" />
+            </div>
+          </div>
+        </div>
+      `;
+
+      const itemsBlock = PRODUCTS.map((p, idx) => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-gray-50 dark:bg-[#242424] border border-gray-200 dark:border-white/10">
+          <img src="${p.image}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <p class="font-bold text-xs text-gray-900 dark:text-white truncate">${p.name}</p>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-[#F5A623] font-bold">${fmt(p.price)}</span>
+              <label class="inline-flex items-center gap-1 bg-[#F5A623] hover:bg-[#FFB300] text-[#111111] text-[10px] font-extrabold px-2 py-1 rounded-lg cursor-pointer transition">
+                <i class="fa-solid fa-upload"></i> Foto
+                <input type="file" accept="image/*" class="hidden" onchange="replaceProductPhotoFile(${idx}, this)" />
+              </label>
+            </div>
+            <input type="url" value="${p.image.startsWith('data:') ? '' : p.image}" placeholder="URL da foto..." onchange="replaceProductPhotoUrl(${idx}, this.value)" class="w-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-white/10 rounded-lg px-2.5 py-1 text-[11px] focus:outline-none focus:ring-2 focus:ring-[#F5A623]" />
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = logoBlock + itemsBlock;
+    }
+
+    function refreshAllProductViews() {
+      renderHighlights();
+      renderCombosAndFriday();
+      renderMenu();
+      renderAdminList();
+    }
+
+    function replaceProductPhotoFile(index, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        PRODUCTS[index].image = e.target.result;
+        refreshAllProductViews();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function replaceProductPhotoUrl(index, url) {
+      const trimmed = url.trim();
+      if (!trimmed) return;
+      PRODUCTS[index].image = trimmed;
+      refreshAllProductViews();
+    }
+
+    document.getElementById('open-admin-btn').addEventListener('click', () => {
+      renderAdminList();
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+    });
+    document.getElementById('admin-close-btn').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    });
+    document.getElementById('admin-backdrop').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    });
+
+    // Inicialização Geral
+    applyLogoToSlots();
+    updateFridayCountdown();
+    setInterval(updateFridayCountdown, 1000);
+    renderHighlights();
+    renderCombosAndFriday();
+    renderCategoryTabs();
+    renderMenu();
+    initDeliveries();
+    renderGallery();
+    updateCartUI();
+  </script>
+</body>
+</html>
